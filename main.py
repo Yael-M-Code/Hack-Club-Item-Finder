@@ -30,6 +30,10 @@ cursor.execute("""
 #here I activate programs I wanna update MANUALLY, 1 = update
 crossroads = 0
 phantom = 0
+throttle = 0
+molten = 0
+survive = 0
+cq = 0
 
 
 cursor.execute("SELECT * FROM items")
