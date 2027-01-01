@@ -8,9 +8,15 @@ load_dotenv("token.env")
 conn = sqlite3.connect("database.db")
 cursor = conn.cursor()
 cookie=os.getenv("COOKIE")
+Mcookie=os.getenv("MCOOKIE")
+Bcookie=os.getenv("BCOOKIE")
+Tcookie=os.getenv("TCOOKIE")
 userAgent = os.getenv("USERAGENT")
 
 headers = {"Cookie": cookie, "User-Agent": userAgent,}
+Mheaders = {"Cookie": Mcookie, "User-Agent": userAgent,}
+Bheaders = {"Cookie": Bcookie, "User-Agent": userAgent,}
+Theaders = {"Cookie": Tcookie, "User-Agent": userAgent,}
 
 
 cursor.execute("""
@@ -30,10 +36,15 @@ cursor.execute("""
 #here I activate programs I wanna update MANUALLY, 1 = update
 crossroads = 0
 phantom = 0
-throttle = 0
 molten = 0
-survive = 0
-cq = 0
+#survive = 0
+#cq = 0
+#coral = 0
+#schredder = 0
+#upkink = 0
+#voyage = 0
+bashed = 0
+taiyaki = 1
 
 
 cursor.execute("SELECT * FROM items")
@@ -57,9 +68,6 @@ if crossroads == 1:
     )
 
                 print(item.get("name"))
-    else:
-        print("Data is not a list:", type(r.json()), r.json())
-
     conn.commit()
 
 if phantom == 1:
@@ -82,5 +90,51 @@ if phantom == 1:
 )
 
             print(item.get("name"))
+
+    conn.commit()
+
+if molten == 1:
+    r = requests.get(f"https://molten.hackclub.com/api/shop", headers=Mheaders)
+    if isinstance(r.json(), list):
+        for item in r.json():
+            name = item.get("name")
+            price = item.get("price")
+            if item.get("digital") == True:
+                kind = "digital"
+            else:
+              kind = "physical"
+            program = "Molten"
+            description = item.get("description")
+            cursor.execute(
+      """
+       INSERT INTO items (name, price, program, type, description)
+       VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
+       price = MIN(items.price, excluded.price)
+        """,
+        (name, price, program, kind, description),
+    )
+            print(item.get("name"))
+    conn.commit()
+
+if  bashed == 1:
+    r = requests.get("https://bashed.hackclub.com/api/shop", headers=Bheaders)
+    for item in r.json():
+        name = item.get("name")
+        price = item.get("price")
+        kind = "Nothing provided"
+        program = "Bashed"
+        description = item.get("description")
+
+        cursor.execute(
+            """
+            INSERT INTO items (name, price, program, type, description)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
+                price = MIN(items.price, excluded.price)
+            """,
+            (name, price, program, kind, description),
+        )
+        print(name)
 
     conn.commit()
