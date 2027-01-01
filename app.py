@@ -33,6 +33,12 @@ def index():
             item["hours"] = None
         items.append(item)
 
+    programs_by_name = {p["namePrograms"]: dict(p) for p in Prows}
+
+    for item in items:
+        prog = programs_by_name.get(item.get("program"))
+        item["program_data"] = prog
+
     return render_template("index.html", ceil=ceil, items=items, q=q, programs=Prows)
 
 if __name__ == "__main__":

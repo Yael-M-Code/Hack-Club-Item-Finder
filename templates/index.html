@@ -16,9 +16,9 @@
 
   {% for item in items %}
     <div class="item">
-      <strong>{{ item.name }}</strong> — {{ item.price }} {{ item.currency or "" }} ({{ item.program }} / {{ item.type }})
-      <p>{{ item.description or "" }}</p>
-      <p>Hours required: {{ item.hours if item.hours is not none else "N/A" }}</p>
+      <strong>{{ item.name }}</strong> — {{ item.price }} {{ item.program_data.currency or "" }} ({{ item.program }} / {{ item.type }})
+      <p><i>{{ item.description or "" }}</i></p>
+      <p><u>Hours required:</u> {{ item.hours if item.hours is not none else "N/A" }}</p>
     </div>
   {% endfor %}
 </body>

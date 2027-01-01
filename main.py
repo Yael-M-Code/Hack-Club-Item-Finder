@@ -11,7 +11,7 @@ cookie=os.getenv("COOKIE")
 userAgent = os.getenv("USERAGENT")
 
 headers = {"Cookie": cookie, "User-Agent": userAgent,}
-r = requests.get(f"https://crossroads.hackclub.com/api/shop/items", headers=headers)
+
 
 cursor.execute("""
     DELETE FROM items
@@ -27,14 +27,14 @@ cursor.execute("""
     ON items (name, program, type, COALESCE(description, ''))
 """)
 
-
-#here I activate hat programs I wanna update MANUALLY
-crossroads = 1
-
+#here I activate programs I wanna update MANUALLY, 1 = update
+crossroads = 0
+phantom = 0
 
 
 cursor.execute("SELECT * FROM items")
 if crossroads == 1:
+    r = requests.get(f"https://crossroads.hackclub.com/api/shop/items", headers=headers)
     if isinstance(r.json(), list):
         for item in r.json():
                 name = item.get("name")
@@ -55,5 +55,28 @@ if crossroads == 1:
                 print(item.get("name"))
     else:
         print("Data is not a list:", type(r.json()), r.json())
+
+    conn.commit()
+
+if phantom == 1:
+    r = requests.get(f"https://phantom.hackclub.com/api/shop", headers=headers)
+    for item in r.json().get("products", []):
+            name = item.get("name")
+            us_hours = ((item.get("prices") or {}).get("us") or {}).get("priceHours")
+            price = 10 * us_hours if us_hours is not None else None
+            kind = item.get("kind")
+            program = "Phantom"
+            description = item.get("description")
+            cursor.execute(
+    """
+    INSERT INTO items (name, price, program, type, description)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
+        price = MIN(items.price, excluded.price)
+    """,
+    (name, price, program, kind, description),
+)
+
+            print(item.get("name"))
 
     conn.commit()
