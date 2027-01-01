@@ -11,12 +11,16 @@ cookie=os.getenv("COOKIE")
 Mcookie=os.getenv("MCOOKIE")
 Bcookie=os.getenv("BCOOKIE")
 Tcookie=os.getenv("TCOOKIE")
+Ccookie=os.getenv("CCOOKIE")
+Jcookie=os.getenv("JCOOKIE")
 userAgent = os.getenv("USERAGENT")
 
 headers = {"Cookie": cookie, "User-Agent": userAgent,}
 Mheaders = {"Cookie": Mcookie, "User-Agent": userAgent,}
 Bheaders = {"Cookie": Bcookie, "User-Agent": userAgent,}
 Theaders = {"Cookie": Tcookie, "User-Agent": userAgent,}
+Cheaders = {"Cookie": Ccookie, "User-Agent": userAgent,}
+Jheaders = {"Cookie": Jcookie, "User-Agent": userAgent,}
 
 
 cursor.execute("""
@@ -44,7 +48,9 @@ molten = 0
 #upkink = 0
 #voyage = 0
 bashed = 0
-taiyaki = 1
+taiyaki = 0
+cupid = 0
+jusStudy = 1
 
 
 cursor.execute("SELECT * FROM items")
@@ -124,6 +130,77 @@ if  bashed == 1:
         price = item.get("price")
         kind = "Nothing provided"
         program = "Bashed"
+        description = item.get("description")
+
+        cursor.execute(
+            """
+            INSERT INTO items (name, price, program, type, description)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
+                price = MIN(items.price, excluded.price)
+            """,
+            (name, price, program, kind, description),
+        )
+        print(name)
+
+    conn.commit()
+
+if  taiyaki == 1:
+    r = requests.get("https://taiyaki.hackclub.com/api/shop/items", headers=Theaders)
+    for item in r.json():
+        name = item.get("name")
+        price = item.get("cost")
+        if item.get("digital") == True:
+            kind = "digital"
+        else:
+            kind = "physical"
+        program = "Taiyaki"
+        description = item.get("description")
+
+        cursor.execute(
+            """
+            INSERT INTO items (name, price, program, type, description)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
+                price = MIN(items.price, excluded.price)
+            """,
+            (name, price, program, kind, description),
+        )
+        print(name)
+
+    conn.commit()
+
+
+
+if cupid == 1:
+    r = requests.get("https://cupid.hackclub.com/api/shop", headers=Cheaders)
+    for item in r.json().get("items", []):
+        name = item.get("name")
+        price = item.get("price")
+        kind = "Nothing provided"
+        program = "Cupid"
+        description = item.get("description")
+
+        cursor.execute(
+            """
+            INSERT INTO items (name, price, program, type, description)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
+                price = MIN(items.price, excluded.price)
+            """,
+            (name, price, program, kind, description),
+        )
+        print(name)
+
+    conn.commit()
+
+if jusStudy == 1:
+    r = requests.get("https://jus-study.hackclub.com/api/shop/regions/36cf1795-d95b-43ae-b566-6e3ae80ccfaa/items", headers=Jheaders)
+    for item in r.json().get("items", []):
+        name = item.get("name")
+        price = item.get("price")
+        kind = "Nothing provided"
+        program = "Jus-study"
         description = item.get("description")
 
         cursor.execute(
