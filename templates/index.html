@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Items</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div align="center">
+          <h1>Hack Club Item Finder</h1>
+    </div>
+  <form method="get">
+    <input type="text" name="q" placeholder="Search..." value="{{ q }}" />
+    <button type="submit">Search</button>
+    <a href="/">Reset</a>
+  </form>
+
+  {% for item in items %}
+    <div class="item">
+      <strong>{{ item.name }}</strong> — {{ item.price }} {{ item.currency or "" }} ({{ item.program }} / {{ item.type }})
+      <p>{{ item.description or "" }}</p>
+      <p>Hours required: {{ item.hours if item.hours is not none else "N/A" }}</p>
+    </div>
+  {% endfor %}
+</body>
+</html>
