@@ -138,7 +138,6 @@ body {
   color: inherit;
 }
 
-/* Container around the sort select, checkboxes, Apply, and Reset */
 .filter-controls {
   display: flex;
   flex-wrap: wrap;
@@ -146,7 +145,6 @@ body {
   gap: 8px;
 }
 
-/* Sort dropdown */
 .filter-controls select[name="sort"] {
   height: 34px;
   padding: 0 10px;
@@ -157,7 +155,7 @@ body {
   font-size: 0.9rem;
 }
 
-/* Program checkboxes as clean pills */
+
 .filter-controls label {
   display: inline-flex;
   align-items: center;
@@ -340,3 +338,28 @@ body {
   border-radius: 8px;
   font-size: 0.9rem;
 }
+
+/* Unchecked */
+.filter-controls label.affordable-toggle {
+  background-color: #fffbeb !important;
+  border-color: #d97706 !important;
+  color: #92400e !important;
+}
+
+.filter-controls label.affordable-toggle:hover {
+  background-color: #fef3c7 !important;
+}
+
+/* Checked */
+.filter-controls label.affordable-toggle:has(input:checked) {
+  background-color: #fde68a !important;
+  border-color: #b45309 !important;
+  color: #78350f !important;
+}
+
+.filter-controls label.affordable-toggle input[type="checkbox"]:checked {
+  accent-color: #b45309 !important;
+}
+
+
+
