@@ -85,5 +85,73 @@
   renderWishlist();
 </script>
 
+<section id="programs-currency-section">
+  <h2>Programs &amp; Currency</h2>
+  <div id="programs-currency-list"></div>
+</section>
+
+<script>
+  const CURRENCY_STORAGE_KEY = "programCurrency";
+  const PROGRAMS = [
+    { name: "Crossroads", image: "{{ url_for('static', filename='programs/images.png') }}" },
+    { name: "Phantom", image: "{{ url_for('static', filename='programs/images1.png') }}" },
+    { name: "Molten", image: "{{ url_for('static', filename='programs/images2.png') }}" },
+    { name: "Bashed", image: "{{ url_for('static', filename='programs/images3.png') }}" },
+    { name: "Taiyaki", image: "{{ url_for('static', filename='programs/images4.png') }}" },
+    { name: "Cupid", image: "{{ url_for('static', filename='programs/images5.png') }}" },
+    { name: "JusStudy", image: "{{ url_for('static', filename='programs/images6.png') }}" },
+    { name: "Prizepool", image: "{{ url_for('static', filename='programs/images7.jpeg') }}" }
+  ];
+
+  function getSavedCurrencies() {
+    try {
+      return JSON.parse(localStorage.getItem(CURRENCY_STORAGE_KEY)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveCurrencies(data) {
+    localStorage.setItem(CURRENCY_STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function renderProgramsCurrency() {
+    const container = document.getElementById("programs-currency-list");
+    const saved = getSavedCurrencies();
+
+    container.innerHTML = PROGRAMS.map((prog) => {
+      const value = saved[prog.name] ?? "";
+      return `
+        <div class="program-currency-card">
+          <img src="${prog.image}" alt="${prog.name}" class="program-img">
+          <span class="program-name">${prog.name}</span>
+          <input
+            type="number"
+            min="0"
+            step="any"
+            class="program-currency-input"
+            data-program="${prog.name}"
+            value="${value}"
+            placeholder="Currency"
+            aria-label="${prog.name} currency amount"
+          >
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.addEventListener("input", (e) => {
+    const input = e.target.closest(".program-currency-input");
+    if (!input) return;
+
+    const saved = getSavedCurrencies();
+    saved[input.dataset.program] = input.value;
+    saveCurrencies(saved);
+  });
+
+  renderProgramsCurrency();
+</script>
+
+
 </body>
 </html>

@@ -37,6 +37,11 @@
     <option value="hours_asc" {% if sort == "hours_asc" %}selected{% endif %}>Hours required (Low to High)</option>
     <option value="hours_desc" {% if sort == "hours_desc" %}selected{% endif %}>Hours required (High to Low)</option>
   </select>
+  <label class="affordable-toggle">
+    <input type="checkbox" id="affordable-only">
+    <span>Only what I can afford</span>
+  </label>
+
   <button type="submit">Apply</button>
   <a href="/">Reset</a>
   <label><input type="checkbox" name="program" value="Crossroads" {% if "Crossroads" in selected_programs %}checked{% endif %}> Crossroads</label>
@@ -51,7 +56,7 @@
 
 
   {% for item in items %}
-    <a href="{{ url_for('item_detail', item_id=item.id) }}" class="reset">
+    <a href="{{ url_for('item_detail', item_id=item.id) }}" class="reset" data-program="{{ item.program }}" data-cost="{{ item.price }}">
       <div class="item">
         <div class="item-content">
           <strong>{{ item.name }}</strong> — {{ item.price }} {{ item.program_data.currency or "" }} ({{ item.program }} / {{ item.type }})
@@ -63,7 +68,43 @@
         {% endif %}
       </div>
     </a>
-    
   {% endfor %}
+
+  <script>
+    const CURRENCY_STORAGE_KEY = "programCurrency";
+const affordableToggle = document.getElementById("affordable-only");
+
+function getSavedCurrencies() {
+  try {
+    return JSON.parse(localStorage.getItem(CURRENCY_STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function applyAffordabilityFilter() {
+  const onlyAffordable = affordableToggle?.checked ?? false;
+  const balances = getSavedCurrencies();
+  const cards = document.querySelectorAll("[data-program][data-cost]");
+
+  cards.forEach((card) => {
+    if (!onlyAffordable) {
+      card.style.display = "";
+      return;
+    }
+
+    const program = (card.dataset.program || "").trim();
+    const cost = parseFloat(card.dataset.cost);
+    const rawBalance = balances[program];
+    const balance = rawBalance === "" || rawBalance == null ? NaN : parseFloat(rawBalance);
+
+    const canAfford = !Number.isNaN(cost) && !Number.isNaN(balance) && balance >= cost;
+    card.style.display = canAfford ? "" : "none";
+  });
+}
+
+affordableToggle?.addEventListener("change", applyAffordabilityFilter);
+
+  </script>
 </body>
 </html>
