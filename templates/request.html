@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Requests &amp; Feedback</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="top-left">
+  <a href="{{ url_for('index') }}" class="request-btn">Back</a>
+</div>
+  <h1>Feature Requests &amp; Feedback</h1>
+  <p>Ask for a new feature, report an issue, or share feedback.</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <p class="flash-{{ category }}">{{ msg }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    <label for="req_type">Type</label><br>
+    <select id="req_type" name="req_type">
+      <option value="feature" {% if req_type == "feature" %}selected{% endif %}>Feature request</option>
+      <option value="complaint" {% if req_type == "complaint" %}selected{% endif %}>Complaint / Issue</option>
+      <option value="other" {% if req_type == "other" %}selected{% endif %}>Other</option>
+    </select>
+    <br><br>
+
+    <label for="subject">Subject</label><br>
+    <input id="subject" type="text" name="subject" value="{{ subject }}" placeholder="Short summary..." required>
+    <br><br>
+
+    <label for="message">Details</label><br>
+    <textarea id="message" name="message" rows="5" cols="40" placeholder="Describe what you'd like to see or report..." required></textarea>
+    <br><br>
+
+    <button type="submit">Submit Request</button>
+  </form>
+</body>
+</html>
+

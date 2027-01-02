@@ -1,8 +1,11 @@
 from functools import wraps
 from math import ceil
 import sqlite3
-from flask import Flask, abort, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
+import json
+from pathlib import Path
+from datetime import datetime, timezone
 
 app = Flask(__name__)
 app.secret_key = "change-this-to-a-random-secret-key"
@@ -337,6 +340,41 @@ def delete_review(review_id):
 
     return redirect(url_for("profile"))
 
+REQUESTS_FILE = Path("requests_log.json")
+
+
+@app.route("/request", methods=["GET", "POST"])
+def request_page():
+    if request.method == "POST":
+        req_type = request.form.get("req_type", "feature").strip()
+        subject = request.form.get("subject", "").strip()
+        message = request.form.get("message", "").strip()
+
+        if not subject or not message:
+            flash("Please fill in both a subject and a message.", "error")
+            return render_template("request.html", req_type=req_type, subject=subject, message=message)
+
+        entry = {
+            "type": req_type,
+            "subject": subject,
+            "message": message,
+            "submitted_at": datetime.now(timezone.utc).isoformat(),
+        }
+
+        existing = []
+        if REQUESTS_FILE.exists():
+            try:
+                existing = json.loads(REQUESTS_FILE.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                existing = []
+
+        existing.append(entry)
+        REQUESTS_FILE.write_text(json.dumps(existing, indent=2), encoding="utf-8")
+
+        flash("Your request has been submitted. Thank you!", "success")
+        return redirect(url_for("request_page"))
+
+    return render_template("request.html", req_type="feature", subject="", message="")
 
 if __name__ == "__main__":
     app.run(debug=True)

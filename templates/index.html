@@ -8,6 +8,10 @@
   <div align="center">
     <h1>Hack Club Item Finder</h1>
   </div>
+  <div class="top-left">
+  <a href="{{ url_for('request_page') }}" class="request-btn">Request</a>
+</div>
+
 {% if current_user %}
   <a href="{{ url_for('profile') }}" class="profile-card">
     <strong>{{ current_user.username }}</strong>
