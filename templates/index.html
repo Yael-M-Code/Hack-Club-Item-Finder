@@ -24,25 +24,28 @@
 <br>
   <form method="get">
       <div class="filter-controls">
-      <select name="sort">
-        <option value="default" {% if sort == "default" %}selected{% endif %}>Default order</option>
-        <option value="name_asc" {% if sort == "name_asc" %}selected{% endif %}>Name (A–Z)</option>
-        <option value="name_desc" {% if sort == "name_desc" %}selected{% endif %}>Name (Z–A)</option>
-        <option value="hours_asc" {% if sort == "hours_asc" %}selected{% endif %}>Hours required (Low to High)</option>
-        <option value="hours_desc" {% if sort == "hours_desc" %}selected{% endif %}>Hours required (High to Low)</option>
-      </select>
+  <input type="text" name="q" placeholder="Search..." value="{{ q }}" class="search-card"/>
 
-    <label><input type="checkbox" name="program" value="Crossroads" {% if "Crossroads" in selected_programs %}checked{% endif %}> Crossroads</label>
-    <label><input type="checkbox" name="program" value="Phantom" {% if "Phantom" in selected_programs %}checked{% endif %}> Phantom</label>
-    <label><input type="checkbox" name="program" value="Molten" {% if "Molten" in selected_programs %}checked{% endif %}> Molten</label>
-    <label><input type="checkbox" name="program" value="Bashed" {% if "Bashed" in selected_programs %}checked{% endif %}> Bashed</label>
-    <label><input type="checkbox" name="program" value="Taiyaki" {% if "Taiyaki" in selected_programs %}checked{% endif %}> Taiyaki</label>
-    <label><input type="checkbox" name="program" value="Cupid" {% if "Cupid" in selected_programs %}checked{% endif %}> Cupid</label>
-    <label><input type="checkbox" name="program" value="JusStudy" {% if "JusStudy" in selected_programs %}checked{% endif %}> Justudy</label>
+  <select name="sort">
+    <option value="default" {% if sort == "default" %}selected{% endif %}>Default order</option>
+    <option value="name_asc" {% if sort == "name_asc" %}selected{% endif %}>Name (A–Z)</option>
+    <option value="name_desc" {% if sort == "name_desc" %}selected{% endif %}>Name (Z–A)</option>
+    <option value="hours_asc" {% if sort == "hours_asc" %}selected{% endif %}>Hours required (Low to High)</option>
+    <option value="hours_desc" {% if sort == "hours_desc" %}selected{% endif %}>Hours required (High to Low)</option>
+  </select>
 
-    <button type="submit">Apply</button>
-    <a href="/">Reset</a>
-  </div>
+  <label><input type="checkbox" name="program" value="Crossroads" {% if "Crossroads" in selected_programs %}checked{% endif %}> Crossroads</label>
+  <label><input type="checkbox" name="program" value="Phantom" {% if "Phantom" in selected_programs %}checked{% endif %}> Phantom</label>
+  <label><input type="checkbox" name="program" value="Molten" {% if "Molten" in selected_programs %}checked{% endif %}> Molten</label>
+  <label><input type="checkbox" name="program" value="Bashed" {% if "Bashed" in selected_programs %}checked{% endif %}> Bashed</label>
+  <label><input type="checkbox" name="program" value="Taiyaki" {% if "Taiyaki" in selected_programs %}checked{% endif %}> Taiyaki</label>
+  <label><input type="checkbox" name="program" value="Cupid" {% if "Cupid" in selected_programs %}checked{% endif %}> Cupid</label>
+  <label><input type="checkbox" name="program" value="JusStudy" {% if "JusStudy" in selected_programs %}checked{% endif %}> Ju'study</label>
+
+  <button type="submit">Apply</button>
+  <a href="/">Reset</a>
+</div>
+
 
   {% for item in items %}
     <a href="{{ url_for('item_detail', item_id=item.id) }}" class="reset">
@@ -57,6 +60,7 @@
         {% endif %}
       </div>
     </a>
+    
   {% endfor %}
 </body>
 </html>

@@ -16,6 +16,18 @@
       <p><i>{{ item.description or "" }}</i></p>
       <p><u>Hours required:</u> {{ item.hours if item.hours is not none else "N/A" }}</p>
     </div>
+      <button
+  type="button"
+  id="wishlist-btn"
+  class="wishlist-btn"
+  data-item-id="{{ item.id }}"
+  aria-pressed="false"
+>
+  <svg viewBox="0 0 24 24" class="cloud-icon" aria-hidden="true">
+    <path d="M7.5 19h9.5a4.5 4.5 0 0 0 .4-9 6 6 0 0 0-11.7-1.6A4 4 0 0 0 7.5 19z" />
+  </svg>
+  <span id="wishlist-label">Wishlist</span>
+</button>
 
     {% if item.imageURL %}
       <img src="{{ item.imageURL }}" alt="{{ item.name }}" class="detail-img">
@@ -47,6 +59,8 @@
     <a href="{{ url_for('login', next=request.path) }}" role="button">Log in</a>
     <a href="{{ url_for('register', next=request.path) }}" role="button">Register</a>
   </div>
+
+
 {% endif %}
   <hr>
 
@@ -73,6 +87,45 @@
     <p>No reviews yet.</p>
   {% endfor %}
 
+<script>
+  const btn = document.getElementById("wishlist-btn");
+  const label = document.getElementById("wishlist-label");
+  const STORAGE_KEY = "wishlistedItems";
+
+  function getWishlist() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function updateButton(active) {
+    btn.classList.toggle("is-wishlisted", active);
+    btn.setAttribute("aria-pressed", String(active));
+    label.textContent = active ? "Wishlisted" : "Wishlist";
+  }
+
+  if (btn) {
+    const itemId = String(btn.dataset.itemId);
+    const saved = new Set(getWishlist().map(String));
+    updateButton(saved.has(itemId));
+
+    btn.addEventListener("click", () => {
+      const current = new Set(getWishlist().map(String));
+      const isNowActive = !current.has(itemId);
+
+      if (isNowActive) {
+        current.add(itemId);
+      } else {
+        current.delete(itemId);
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...current]));
+      updateButton(isNowActive);
+    });
+  }
+</script>
 
 </body>
 </html>

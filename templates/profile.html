@@ -37,6 +37,53 @@
   {% else %}
     <p>You haven't submitted any reviews yet.</p>
   {% endfor %}
+<section id="wishlist-section">
+  <h2>My Wishlist</h2>
+  <div id="wishlist-items"></div>
+</section>
+
+<script id="all-items-data" type="application/json">
+  {{ items | tojson }}
+</script>
+
+<script>
+  const STORAGE_KEY = "wishlistedItems";
+  const allItems = JSON.parse(document.getElementById("all-items-data").textContent || "[]");
+  const container = document.getElementById("wishlist-items");
+
+  function getWishlist() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderWishlist() {
+    const ids = new Set(getWishlist().map(String));
+    const wishlisted = allItems.filter((item) => ids.has(String(item.id)));
+
+    if (!wishlisted.length) {
+      container.innerHTML = "<p>No wishlisted items yet.</p>";
+      return;
+    }
+
+    container.innerHTML = wishlisted
+      .map(
+        (item) => `
+          <div class="item">
+            <a href="/item/${item.id}" class="reset">
+              <strong>${item.name}</strong>
+            </a>
+            <span>${item.price ?? ""} ${item.program_data?.currency ?? ""}</span>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  renderWishlist();
+</script>
 
 </body>
 </html>

@@ -214,3 +214,44 @@ body {
   background-color: #f3f4f6;
   color: #111827;
 }
+
+.wishlist-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.wishlist-btn:hover {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+}
+
+.wishlist-btn .cloud-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wishlist-btn.is-wishlisted {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+  color: #0369a1;
+}
+
+.wishlist-btn.is-wishlisted .cloud-icon {
+  fill: #38bdf8;
+  stroke: #0284c7;
+}
