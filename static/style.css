@@ -63,3 +63,26 @@ body {
   background-color: #efefef;
   transform: translateY(1px);
 }
+
+.detail-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 16px;
+}
+
+.detail-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-img {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}

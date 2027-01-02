@@ -5,15 +5,23 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    
+
   <a href="/" class="reset">← Back to all items</a>
 
-  <div>
-    <h1>{{ item.name }}</h1>
-    <p><strong>Price:</strong> {{ item.price }} {{ item.program_data.currency or "" }}</p>
-    <p><strong>Program / Type:</strong> {{ item.program }} / {{ item.type }}</p>
-    <p><i>{{ item.description or "" }}</i></p>
-    <p><u>Hours required:</u> {{ item.hours if item.hours is not none else "N/A" }}</p>
+  <div class="detail-card">
+    <div class="detail-info">
+      <h1>{{ item.name }}</h1>
+      <p><strong>Price:</strong> {{ item.price }} {{ item.program_data.currency or "" }}</p>
+      <p><strong>Program / Type:</strong> {{ item.program }} / {{ item.type }}</p>
+      <p><i>{{ item.description or "" }}</i></p>
+      <p><u>Hours required:</u> {{ item.hours if item.hours is not none else "N/A" }}</p>
+    </div>
+
+    {% if item.imageURL %}
+      <img src="{{ item.imageURL }}" alt="{{ item.name }}" class="detail-img">
+    {% endif %}
   </div>
+  <hr>
 </body>
 </html>
+
