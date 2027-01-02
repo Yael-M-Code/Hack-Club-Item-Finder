@@ -13,6 +13,7 @@ Bcookie=os.getenv("BCOOKIE")
 Tcookie=os.getenv("TCOOKIE")
 Ccookie=os.getenv("CCOOKIE")
 Jcookie=os.getenv("JCOOKIE")
+PRcookie=os.getenv("PRCOOKIE")
 userAgent = os.getenv("USERAGENT")
 
 headers = {"Cookie": cookie, "User-Agent": userAgent,}
@@ -21,6 +22,7 @@ Bheaders = {"Cookie": Bcookie, "User-Agent": userAgent,}
 Theaders = {"Cookie": Tcookie, "User-Agent": userAgent,}
 Cheaders = {"Cookie": Ccookie, "User-Agent": userAgent,}
 Jheaders = {"Cookie": Jcookie, "User-Agent": userAgent,}
+PRheaders = {"Cookie": PRcookie, "User-Agent": userAgent,}
 
 
 cursor.execute("""
@@ -51,6 +53,7 @@ bashed = 0
 taiyaki = 0
 cupid = 0
 jusStudy = 0
+prizepool = 0
 
 
 
@@ -224,5 +227,29 @@ if jusStudy == 1:
             (name, price, program, kind, description, imageURL),
         )
         print(name)
+
+    conn.commit()
+
+if prizepool == 1:
+    r = requests.get(f"https://prizepool.hackclub.com/api/shop", headers=PRheaders)
+    for item in r.json().get("products", []):
+            name = item.get("name")
+            us_hours = ((item.get("prices") or {}).get("us") or {}).get("priceHours")
+            price = 10 * us_hours if us_hours is not None else None
+            kind = item.get("kind")
+            program = "Prizepool"
+            description = item.get("description")
+            imageURL = item.get("imageUrl")
+            cursor.execute(
+    """
+    INSERT INTO items (name, price, program, type, description, imageURL)
+    VALUES (?, ?, ?, ?, ?, ?)
+    ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
+        price = MIN(items.price, excluded.price)
+    """,
+    (name, price, program, kind, description, imageURL),
+)
+
+            print(item.get("name"))
 
     conn.commit()
