@@ -9,59 +9,69 @@
     <h1>Hack Club Item Finder</h1>
   </div>
   <div class="top-left">
-  <a href="{{ url_for('request_page') }}" class="request-btn">Request</a>
-</div>
-
-{% if current_user %}
-  <a href="{{ url_for('profile') }}" class="profile-card">
-    <strong>{{ current_user.username }}</strong>
-    <span>View profile &amp; reviews →</span>
-  </a>
-{% else %}
-  <div class="auth-actions">
-    <a href="{{ url_for('login', next=request.path) }}" class="auth-btn">Log in</a>
-    <a href="{{ url_for('register', next=request.path) }}" class="auth-btn">Register</a>
+    <a href="{{ url_for('request_page') }}" class="request-btn">Request</a>
   </div>
-{% endif %}
-<br>
-<hr>
-<br>
+
+  {% if current_user %}
+    <a href="{{ url_for('profile') }}" class="profile-card">
+      <strong>{{ current_user.username }}</strong>
+      <span>View profile &amp; reviews →</span>
+    </a>
+  {% else %}
+    <div class="auth-actions">
+      <a href="{{ url_for('login', next=request.path) }}" class="auth-btn">Log in</a>
+      <a href="{{ url_for('register', next=request.path) }}" class="auth-btn">Register</a>
+    </div>
+  {% endif %}
+  <br>
+  <hr>
+  <br>
   <form method="get">
-      <div class="filter-controls">
-  <input type="text" name="q" placeholder="Search..." value="{{ q }}" class="search-card"/>
+    <div class="filter-controls">
+      <input type="text" name="q" placeholder="Search..." value="{{ q }}" class="search-card"/>
 
-  <select name="sort">
-    <option value="default" {% if sort == "default" %}selected{% endif %}>Default order</option>
-    <option value="name_asc" {% if sort == "name_asc" %}selected{% endif %}>Name (A–Z)</option>
-    <option value="name_desc" {% if sort == "name_desc" %}selected{% endif %}>Name (Z–A)</option>
-    <option value="hours_asc" {% if sort == "hours_asc" %}selected{% endif %}>Hours required (Low to High)</option>
-    <option value="hours_desc" {% if sort == "hours_desc" %}selected{% endif %}>Hours required (High to Low)</option>
-  </select>
-  <label class="affordable-toggle">
-    <input type="checkbox" id="affordable-only">
-    <span>Only what I can afford</span>
-  </label>
+      <select name="sort">
+        <option value="default" {% if sort == "default" %}selected{% endif %}>Default order</option>
+        <option value="name_asc" {% if sort == "name_asc" %}selected{% endif %}>Name (A–Z)</option>
+        <option value="name_desc" {% if sort == "name_desc" %}selected{% endif %}>Name (Z–A)</option>
+        <option value="hours_asc" {% if sort == "hours_asc" %}selected{% endif %}>Hours required (Low to High)</option>
+        <option value="hours_desc" {% if sort == "hours_desc" %}selected{% endif %}>Hours required (High to Low)</option>
+      </select>
 
-  <button type="submit">Apply</button>
-  <a href="/">Reset</a>
-  <label><input type="checkbox" name="program" value="Crossroads" {% if "Crossroads" in selected_programs %}checked{% endif %}> Crossroads</label>
-  <label><input type="checkbox" name="program" value="Phantom" {% if "Phantom" in selected_programs %}checked{% endif %}> Phantom</label>
-  <label><input type="checkbox" name="program" value="Molten" {% if "Molten" in selected_programs %}checked{% endif %}> Molten</label>
-  <label><input type="checkbox" name="program" value="Bashed" {% if "Bashed" in selected_programs %}checked{% endif %}> Bashed</label>
-  <label><input type="checkbox" name="program" value="Taiyaki" {% if "Taiyaki" in selected_programs %}checked{% endif %}> Taiyaki</label>
-  <label><input type="checkbox" name="program" value="Cupid" {% if "Cupid" in selected_programs %}checked{% endif %}> Cupid</label>
-  <label><input type="checkbox" name="program" value="JusStudy" {% if "JusStudy" in selected_programs %}checked{% endif %}> Ju'study</label>
-  <label><input type="checkbox" name="program" value="Prizepool" {% if "Prizepool" in selected_programs %}checked{% endif %}> Prizepool</label>
-</div>
+      <label class="affordable-toggle">
+        <input type="checkbox" id="affordable-only">
+        <span>Only what I can afford</span>
+      </label>
 
+      <button type="submit">Apply</button>
+      <a href="/">Reset</a>
+      <label><input type="checkbox" name="program" value="Crossroads" {% if "Crossroads" in selected_programs %}checked{% endif %}> Crossroads</label>
+      <label><input type="checkbox" name="program" value="Phantom" {% if "Phantom" in selected_programs %}checked{% endif %}> Phantom</label>
+      <label><input type="checkbox" name="program" value="Molten" {% if "Molten" in selected_programs %}checked{% endif %}> Molten</label>
+      <label><input type="checkbox" name="program" value="Bashed" {% if "Bashed" in selected_programs %}checked{% endif %}> Bashed</label>
+      <label><input type="checkbox" name="program" value="Taiyaki" {% if "Taiyaki" in selected_programs %}checked{% endif %}> Taiyaki</label>
+      <label><input type="checkbox" name="program" value="Cupid" {% if "Cupid" in selected_programs %}checked{% endif %}> Cupid</label>
+      <label><input type="checkbox" name="program" value="JusStudy" {% if "JusStudy" in selected_programs %}checked{% endif %}> Ju'study</label>
+      <label><input type="checkbox" name="program" value="Prizepool" {% if "Prizepool" in selected_programs %}checked{% endif %}> Prizepool</label>
+    </div>
+  </form>
+  <br>
+  <hr>
+  <br>
 
   {% for item in items %}
-    <a href="{{ url_for('item_detail', item_id=item.id) }}" class="reset" data-program="{{ item.program }}" data-cost="{{ item.price }}">
+    <a href="{{ url_for('item_detail', item_id=item.id) }}"
+       class="reset"
+       data-program="{{ item.program }}"
+       data-cost="{{ item.price }}"
+       data-price="{{ item.price }}"
+       data-hours="{{ item.hours if item.hours is not none else '' }}">
       <div class="item">
         <div class="item-content">
           <strong>{{ item.name }}</strong> — {{ item.price }} {{ item.program_data.currency or "" }} ({{ item.program }} / {{ item.type }})
           <p><i>{{ item.description or "" }}</i></p>
           <p><u>Hours required:</u> {{ item.hours if item.hours is not none else "N/A" }}</p>
+
         </div>
         {% if item.imageURL %}
           <img src="{{ item.imageURL }}" alt="{{ item.name }}" class="item-img">
@@ -72,39 +82,38 @@
 
   <script>
     const CURRENCY_STORAGE_KEY = "programCurrency";
-const affordableToggle = document.getElementById("affordable-only");
+    const affordableToggle = document.getElementById("affordable-only");
 
-function getSavedCurrencies() {
-  try {
-    return JSON.parse(localStorage.getItem(CURRENCY_STORAGE_KEY)) || {};
-  } catch {
-    return {};
-  }
-}
-
-function applyAffordabilityFilter() {
-  const onlyAffordable = affordableToggle?.checked ?? false;
-  const balances = getSavedCurrencies();
-  const cards = document.querySelectorAll("[data-program][data-cost]");
-
-  cards.forEach((card) => {
-    if (!onlyAffordable) {
-      card.style.display = "";
-      return;
+    function getSavedCurrencies() {
+      try {
+        return JSON.parse(localStorage.getItem(CURRENCY_STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
     }
 
-    const program = (card.dataset.program || "").trim();
-    const cost = parseFloat(card.dataset.cost);
-    const rawBalance = balances[program];
-    const balance = rawBalance === "" || rawBalance == null ? NaN : parseFloat(rawBalance);
+    function applyAffordabilityFilter() {
+      const onlyAffordable = affordableToggle?.checked ?? false;
+      const balances = getSavedCurrencies();
+      const cards = document.querySelectorAll("[data-program][data-cost]");
 
-    const canAfford = !Number.isNaN(cost) && !Number.isNaN(balance) && balance >= cost;
-    card.style.display = canAfford ? "" : "none";
-  });
-}
+      cards.forEach((card) => {
+        if (!onlyAffordable) {
+          card.style.display = "";
+          return;
+        }
 
-affordableToggle?.addEventListener("change", applyAffordabilityFilter);
+        const program = (card.dataset.program || "").trim();
+        const cost = parseFloat(card.dataset.cost);
+        const rawBalance = balances[program];
+        const balance = rawBalance === "" || rawBalance == null ? NaN : parseFloat(rawBalance);
 
+        const canAfford = !Number.isNaN(cost) && !Number.isNaN(balance) && balance >= cost;
+        card.style.display = canAfford ? "" : "none";
+      });
+    }
+
+    affordableToggle?.addEventListener("change", applyAffordabilityFilter);
   </script>
 </body>
 </html>

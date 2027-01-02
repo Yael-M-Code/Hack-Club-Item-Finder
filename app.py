@@ -10,7 +10,16 @@ from datetime import datetime, timezone
 app = Flask(__name__)
 app.secret_key = "change-this-to-a-random-secret-key"
 
-ALLOWED_SORTS = {"default", "name_asc", "name_desc", "price_asc", "price_desc", "hours_asc", "hours_desc"}
+ALLOWED_SORTS = {
+    "default",
+    "name_asc",
+    "name_desc",
+    "price_asc",
+    "price_desc",
+    "hours_asc",
+    "hours_desc",
+}
+
 
 
 def get_current_user():
@@ -62,9 +71,11 @@ def index():
         item = dict(r)
         rate = rates.get(item.get("program"))
         price = item.get("price")
-        item["hours"] = ceil(float(price) / float(rate)) if price is not None and rate else None
+        hours = ceil(float(price) / float(rate)) if price is not None and rate else None
+        item["hours"] = hours
         item["program_data"] = programs_by_name.get(item.get("program")) or {}
         items.append(item)
+
 
     if selected_programs:
         selected_set = {p.lower() for p in selected_programs}
@@ -82,6 +93,7 @@ def index():
         items.sort(key=lambda x: (x.get("hours") is None, x["hours"] if x.get("hours") is not None else 0))
     elif sort == "hours_desc":
         items.sort(key=lambda x: (x.get("hours") is None, -(x["hours"] if x.get("hours") is not None else 0)))
+
 
     return render_template(
         "index.html",
