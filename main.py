@@ -50,7 +50,9 @@ molten = 0
 bashed = 0
 taiyaki = 0
 cupid = 0
-jusStudy = 1
+jusStudy = 0
+
+
 
 
 cursor.execute("SELECT * FROM items")
@@ -63,14 +65,15 @@ if crossroads == 1:
                 kind = item.get("kind")
                 program = "Crossroads"
                 description = item.get("description")
+                imageURL = item.get("image_url")
                 cursor.execute(
         """
-        INSERT INTO items (name, price, program, type, description)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO items (name, price, program, type, description, imageURL)
+        VALUES (?, ?, ?, ?, ?, ?)
         ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
             price = MIN(items.price, excluded.price)
         """,
-        (name, price, program, kind, description),
+        (name, price, program, kind, description,imageURL),
     )
 
                 print(item.get("name"))
@@ -85,14 +88,15 @@ if phantom == 1:
             kind = item.get("kind")
             program = "Phantom"
             description = item.get("description")
+            imageURL = item.get("imageUrl")
             cursor.execute(
     """
-    INSERT INTO items (name, price, program, type, description)
-    VALUES (?, ?, ?, ?, ?)
+    INSERT INTO items (name, price, program, type, description, imageURL)
+    VALUES (?, ?, ?, ?, ?, ?)
     ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
         price = MIN(items.price, excluded.price)
     """,
-    (name, price, program, kind, description),
+    (name, price, program, kind, description, imageURL),
 )
 
             print(item.get("name"))
@@ -111,14 +115,15 @@ if molten == 1:
               kind = "physical"
             program = "Molten"
             description = item.get("description")
+            imageURL = item.get("imageUrl")
             cursor.execute(
       """
-       INSERT INTO items (name, price, program, type, description)
-       VALUES (?, ?, ?, ?, ?)
+       INSERT INTO items (name, price, program, type, description, imageURL)
+       VALUES (?, ?, ?, ?, ?, ?)
        ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
        price = MIN(items.price, excluded.price)
         """,
-        (name, price, program, kind, description),
+        (name, price, program, kind, description, imageURL),
     )
             print(item.get("name"))
     conn.commit()
@@ -156,15 +161,15 @@ if  taiyaki == 1:
             kind = "physical"
         program = "Taiyaki"
         description = item.get("description")
-
+        imageURL = item.get("imageUrl")
         cursor.execute(
             """
-            INSERT INTO items (name, price, program, type, description)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO items (name, price, program, type, description, imageURL)
+            VALUES (?, ?, ?, ?, ?, ?)
             ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
                 price = MIN(items.price, excluded.price)
             """,
-            (name, price, program, kind, description),
+            (name, price, program, kind, description, imageURL),
         )
         print(name)
 
@@ -180,15 +185,15 @@ if cupid == 1:
         kind = "Nothing provided"
         program = "Cupid"
         description = item.get("description")
-
+        imageURL = item.get("image")
         cursor.execute(
             """
-            INSERT INTO items (name, price, program, type, description)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO items (name, price, program, type, description, imageURL)
+            VALUES (?, ?, ?, ?, ?, ?)
             ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
                 price = MIN(items.price, excluded.price)
             """,
-            (name, price, program, kind, description),
+            (name, price, program, kind, description, imageURL),
         )
         print(name)
 
@@ -196,21 +201,22 @@ if cupid == 1:
 
 if jusStudy == 1:
     r = requests.get("https://jus-study.hackclub.com/api/shop/regions/36cf1795-d95b-43ae-b566-6e3ae80ccfaa/items", headers=Jheaders)
+    print("Request failed:", r.status_code, r.text[:200])
     for item in r.json().get("items", []):
         name = item.get("name")
         price = item.get("price")
         kind = "Nothing provided"
         program = "Jus-study"
         description = item.get("description")
-
+        imageURL = item.get("image")
         cursor.execute(
             """
-            INSERT INTO items (name, price, program, type, description)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO items (name, price, program, type, description, imageURL)
+            VALUES (?, ?, ?, ?, ?, ?)
             ON CONFLICT(name, program, type, COALESCE(description, '')) DO UPDATE SET
                 price = MIN(items.price, excluded.price)
             """,
-            (name, price, program, kind, description),
+            (name, price, program, kind, description, imageURL),
         )
         print(name)
 

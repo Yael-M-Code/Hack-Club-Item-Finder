@@ -5,21 +5,38 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div align="center">
-          <h1>Hack Club Item Finder</h1>
-    </div>
+  <div align="center">
+    <h1>Hack Club Item Finder</h1>
+  </div>
+
   <form method="get">
     <input type="text" name="q" placeholder="Search..." value="{{ q }}" />
-    <button type="submit">Search</button>
+
+    <select name="sort">
+      <option value="default" {% if sort == "default" %}selected{% endif %}>Default order</option>
+      <option value="name_asc" {% if sort == "name_asc" %}selected{% endif %}>Name (A–Z)</option>
+      <option value="name_desc" {% if sort == "name_desc" %}selected{% endif %}>Name (Z–A)</option>
+      <option value="hours_asc" {% if sort == "hours_asc" %}selected{% endif %}>Hours required (Low to High)</option>
+      <option value="hours_desc" {% if sort == "hours_desc" %}selected{% endif %}>Hours required (High to Low)</option>
+    </select>
+
+    <button type="submit">Apply</button>
     <a href="/">Reset</a>
   </form>
 
   {% for item in items %}
-    <div class="item">
-      <strong>{{ item.name }}</strong> — {{ item.price }} {{ item.program_data.currency or "" }} ({{ item.program }} / {{ item.type }})
-      <p><i>{{ item.description or "" }}</i></p>
-      <p><u>Hours required:</u> {{ item.hours if item.hours is not none else "N/A" }}</p>
-    </div>
+    <a href="{{ url_for('item_detail', item_id=item.id) }}" class="reset">
+      <div class="item">
+        <div class="item-content">
+          <strong>{{ item.name }}</strong> — {{ item.price }} {{ item.program_data.currency or "" }} ({{ item.program }} / {{ item.type }})
+          <p><i>{{ item.description or "" }}</i></p>
+          <p><u>Hours required:</u> {{ item.hours if item.hours is not none else "N/A" }}</p>
+        </div>
+        {% if item.imageURL %}
+          <img src="{{ item.imageURL }}" alt="{{ item.name }}" class="item-img">
+        {% endif %}
+      </div>
+    </a>
   {% endfor %}
 </body>
 </html>
