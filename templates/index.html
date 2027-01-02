@@ -19,6 +19,35 @@
       <option value="hours_asc" {% if sort == "hours_asc" %}selected{% endif %}>Hours required (Low to High)</option>
       <option value="hours_desc" {% if sort == "hours_desc" %}selected{% endif %}>Hours required (High to Low)</option>
     </select>
+    <label>
+      <input type="checkbox" name="program" value="Crossroads" {% if "Crossroads" in selected_programs %}checked{% endif %}>
+      Crossroads
+    </label>
+    <label>
+      <input type="checkbox" name="program" value="Phantom" {% if "Phantom" in selected_programs %}checked{% endif %}>
+      Phantom
+    </label>
+    <label>
+      <input type="checkbox" name="program" value="Molten" {% if "Molten" in selected_programs %}checked{% endif %}>
+      Molten
+    </label>
+      <label>
+      <input type="checkbox" name="program" value="Bashed" {% if "Bashed" in selected_programs %}checked{% endif %}>
+      Bashed
+    </label>
+      <label>
+      <input type="checkbox" name="program" value="Taiyaki" {% if "Taiyaki" in selected_programs %}checked{% endif %}>
+      Taiyaki
+    </label>
+      <label>
+      <input type="checkbox" name="program" value="Cupid" {% if "Cupid" in selected_programs %}checked{% endif %}>
+      Cupid
+    </label>
+    <br>
+    <label>
+      <input type="checkbox" name="program" value="JusStudy" {% if "JusStudy" in selected_programs %}checked{% endif %}>
+      Justudy
+    </label>
 
     <button type="submit">Apply</button>
     <a href="/">Reset</a>

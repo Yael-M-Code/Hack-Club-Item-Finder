@@ -115,7 +115,12 @@ if molten == 1:
               kind = "physical"
             program = "Molten"
             description = item.get("description")
-            imageURL = item.get("imageUrl")
+            url = item.get("imageUrl")
+            if url:
+                imageURL = f"https://molten.hackclub.com/{url.lstrip('/')}"
+            else:
+                imageURL = None  
+
             cursor.execute(
       """
        INSERT INTO items (name, price, program, type, description, imageURL)
