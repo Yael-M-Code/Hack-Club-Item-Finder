@@ -138,3 +138,79 @@ body {
   color: inherit;
 }
 
+/* Container around the sort select, checkboxes, Apply, and Reset */
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Sort dropdown */
+.filter-controls select[name="sort"] {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  color: #111827;
+  font-size: 0.9rem;
+}
+
+/* Program checkboxes as clean pills */
+.filter-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #111827;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.filter-controls label input[type="checkbox"] {
+  margin: 0;
+  accent-color: #0d6efd;
+}
+
+.filter-controls label:has(input:checked) {
+  background-color: #e7f1ff;
+  border-color: #0d6efd;
+  color: #0a58ca;
+  font-weight: 600;
+}
+
+.filter-controls button[type="submit"] {
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #0d6efd;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-controls button[type="submit"]:hover {
+  background-color: #0b5ed7;
+}
+
+.filter-controls a[href="/"] {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.filter-controls a[href="/"]:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
