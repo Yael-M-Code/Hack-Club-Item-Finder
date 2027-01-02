@@ -22,22 +22,57 @@
     {% endif %}
   </div>
   <hr>
-  <h2>Reviews ({{ review_count or 0 }})</h2>
-    <p>Average rating: {{ avg_stars if avg_stars is not none else "No ratings yet" }}</p>
-
-    <form method="post">
+{% if current_user %}
+  <p>Posting as <strong>{{ current_user.username }}</strong></p>
+  <form method="post">
     <label for="stars">Stars (1–5):</label>
     <select id="stars" name="stars" required>
-        <option value="5">5 stars</option>
-        <option value="4">4 stars</option>
-        <option value="3">3 stars</option>
-        <option value="2">2 stars</option>
-        <option value="1">1 star</option>
+      <option value="5">5 stars</option>
+      <option value="4">4 stars</option>
+      <option value="3">3 stars</option>
+      <option value="2">2 stars</option>
+      <option value="1">1 star</option>
     </select>
 
-    {% else %}
+    <div>
+      <label for="comment">Comment:</label><br>
+      <textarea id="comment" name="comment" rows="3" placeholder="Share your thoughts..."></textarea>
+    </div>
+
+    <button type="submit">Submit review</button>
+  </form>
+{% else %}
+  <div class="auth-prompt">
+    <p>Sign in or create an account to leave a review or vote useful.</p>
+    <a href="{{ url_for('login', next=request.path) }}" role="button">Log in</a>
+    <a href="{{ url_for('register', next=request.path) }}" role="button">Register</a>
+  </div>
+{% endif %}
+  <hr>
+
+  <h2>Reviews ({{ review_count or 0 }})</h2>
+  <p>Average rating: {{ avg_stars if avg_stars is not none else "No ratings yet" }}</p>
+
+  {% for r in reviews %}
+    <div class="review-card">
+      <strong>{{ r.stars }} / 5 stars</strong> by <span>{{ r.username or "Anonymous" }}</span>
+      {% if r.comment %}
+        <p>{{ r.comment }}</p>
+      {% endif %}
+      <p>Useful: {{ r.useful }}</p>
+
+      {% if current_user %}
+        <form method="post" action="{{ url_for('add_useful', review_id=r.id) }}">
+          <button type="submit" {% if r.id in voted_ids %}disabled{% endif %}>
+            {% if r.id in voted_ids %}Marked useful{% else %}+1 Useful{% endif %}
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  {% else %}
     <p>No reviews yet.</p>
-    {% endfor %}
+  {% endfor %}
+
 
 </body>
 </html>

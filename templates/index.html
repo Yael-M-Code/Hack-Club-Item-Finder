@@ -8,6 +8,20 @@
   <div align="center">
     <h1>Hack Club Item Finder</h1>
   </div>
+{% if current_user %}
+  <a href="{{ url_for('profile') }}" class="profile-card">
+    <strong>{{ current_user.username }}</strong>
+    <span>View profile &amp; reviews →</span>
+  </a>
+{% else %}
+  <div class="auth-actions">
+    <a href="{{ url_for('login', next=request.path) }}" class="auth-btn">Log in</a>
+    <a href="{{ url_for('register', next=request.path) }}" class="auth-btn">Register</a>
+  </div>
+{% endif %}
+<br>
+<hr>
+<br>
 
   <form method="get">
     <input type="text" name="q" placeholder="Search..." value="{{ q }}" />

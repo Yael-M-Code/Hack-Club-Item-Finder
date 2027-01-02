@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ current_user.username }} — Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a href="{{ url_for('index') }}" class="reset">← Back to all items</a>
+
+  <h1>{{ current_user.username }}</h1>
+  <p>User ID: {{ current_user.id }}</p>
+
+  <form method="post" action="{{ url_for('logout') }}">
+    <button type="submit">Log out</button>
+  </form>
+
+  <hr>
+
+  <h2>Your Reviews ({{ reviews|length }})</h2>
+
+   {% for r in reviews %}
+    <div class="review-card">
+      <p>
+        Item: <a href="{{ url_for('item_detail', item_id=r.item_id) }}">{{ r.item_name or ("Item #" ~ r.item_id) }}</a>
+      </p>
+      <strong>{{ r.stars }} / 5 stars</strong>
+      {% if r.comment %}
+        <p>{{ r.comment }}</p>
+      {% endif %}
+      <p>Useful votes: {{ r.useful }}</p>
+
+      <form method="post" action="{{ url_for('delete_review', review_id=r.id) }}">
+        <button type="submit">Delete review</button>
+      </form>
+    </div>
+  {% else %}
+    <p>You haven't submitted any reviews yet.</p>
+  {% endfor %}
+
+</body>
+</html>

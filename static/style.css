@@ -86,3 +86,25 @@ body {
   border-radius: 8px;
   flex-shrink: 0;
 }
+
+.profile-card {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.profile-card:hover {
+  background-color: #f5f5f5;
+}
+
